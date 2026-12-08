@@ -3,3 +3,5 @@ python/python/
 .env
 .env.*
 !.env.example.env.backup
+.env.backup
+.idea/
