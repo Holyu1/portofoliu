@@ -1,2 +1,5 @@
 python/STEPIK_GENERATORS_EXERCITII/
 python/python/
+.env
+.env.*
+!.env.example
