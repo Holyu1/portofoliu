@@ -1,5 +1,6 @@
 discord.py[voice]>=2.7.1
 davey>=0.2.1
-yt-dlp[default]>=2025.10.14
+yt-dlp[default]>=2024.08.06
 imageio-ffmpeg>=0.6.0
-
+python-dotenv>=1.2.0
+pygame-ce>=2.5.8

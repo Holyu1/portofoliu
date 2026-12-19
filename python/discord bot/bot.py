@@ -81,3 +81,16 @@ class MyBot(commands.Bot):
 
     async def on_ready(self):
         print(f"Logged in as {self.user} (ID: {self.user.id})")
+
+    async def close(self):
+        for voice_client in tuple(self.voice_clients):
+            try:
+                if voice_client.is_playing() or voice_client.is_paused():
+                    voice_client.stop()
+                await asyncio.wait_for(
+                    voice_client.disconnect(force=True),
+                    timeout=5.0,
+                )
+            except Exception:
+                botlogger.exception("Error while closing a voice connection")
+        await super().close()

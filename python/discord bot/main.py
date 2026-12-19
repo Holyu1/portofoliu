@@ -1,11 +1,19 @@
 import asyncio
 import logging
-import discord
 from bot import MyBot
 import config as con
+
+
 async def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s : %(levelname)s: %(name)s: %(message)s",
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler("discord_log.txt", mode="w", encoding="utf-8"),
+        ],
+    )
     mainlogger = logging.getLogger('main')
-    logging.basicConfig(filename='discord_log.txt', filemode='w', level=logging.DEBUG, format='%(asctime)s : %(levelname)s: %(name)s: %(message)s', encoding='utf-8')
     if not con.DISCORD_TOKEN:
         raise RuntimeError("DISCORD_TOKEN is missing from .env")
 
