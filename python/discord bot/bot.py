@@ -48,13 +48,36 @@ class MyBot(commands.Bot):
 
     async def setup_hook(self):
         await self.load_extension("cogs.normal_user")
+
         if config.SERVER_ID:
             guild = discord.Object(id=config.SERVER_ID)
-            synced = await self.tree.sync(guild=guild)
-            botlogger.info("Synced %d application commands to guild %d", len(synced), config.SERVER_ID)
+            try:
+                for command in self.tree.get_commands(guild=None):
+                    self.tree.add_command(command, guild=guild, override=True)
 
-        synced = await self.tree.sync()
-        botlogger.info("Synced %d application commands globally", len(synced))
+                synced = await self.tree.sync(guild=guild)
+                botlogger.info("Synced %d application commands to guild %d", len(synced), config.SERVER_ID)
+
+                self.tree.clear_commands(guild=None)
+                cleared = await self.tree.sync()
+                botlogger.info("Cleared %d stale global application commands", len(cleared))
+            except discord.Forbidden:
+                botlogger.error(
+                    "Could not sync application commands to guild %d: bot is missing access. "
+                    "Invite the bot to that guild and grant it application.commands access.",
+                    config.SERVER_ID,
+                )
+            except discord.HTTPException as exc:
+                botlogger.exception("Guild application command sync failed: %s", exc)
+            return
+
+        try:
+            synced = await self.tree.sync()
+            botlogger.info("Synced %d application commands globally", len(synced))
+        except discord.Forbidden:
+            botlogger.error("Could not sync global application commands: bot is missing access")
+        except discord.HTTPException as exc:
+            botlogger.exception("Global application command sync failed: %s", exc)
 
     async def on_ready(self):
         print(f"Logged in as {self.user} (ID: {self.user.id})")
