@@ -6,10 +6,7 @@ from pathlib import Path
 import discord
 from discord.ext import commands
 import config
-
 botlogger = logging.getLogger("bot")
-
-
 class MyBot(commands.Bot):
     def __init__(self):
         intents = discord.Intents.default()
