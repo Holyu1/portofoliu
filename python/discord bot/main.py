@@ -2,8 +2,6 @@ import asyncio
 import logging
 from bot import MyBot
 import config as con
-
-
 async def main():
     logging.basicConfig(
         level=logging.INFO,
@@ -13,7 +11,6 @@ async def main():
             logging.FileHandler("discord_log.txt", mode="w", encoding="utf-8"),
         ],
     )
-    mainlogger = logging.getLogger('main')
     if not con.DISCORD_TOKEN:
         raise RuntimeError("DISCORD_TOKEN is missing from .env")
 

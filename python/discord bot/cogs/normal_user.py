@@ -34,7 +34,6 @@ except ImportError:
     ffmpeg_path = "ffmpeg"
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-DOWNLOADS_DIR = PROJECT_DIR / "downloads"
 TEMP_AUDIO_DIR = Path(tempfile.gettempdir()) / "discord_bot_audio"
 TEMP_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 SEARCH_RESULT_LIMIT = 10
@@ -64,7 +63,6 @@ def _delete_audio_files(directory: Path) -> None:
 
 
 _delete_audio_files(TEMP_AUDIO_DIR)
-_delete_audio_files(DOWNLOADS_DIR)
 
 
 ytdl_format_options = {
@@ -150,10 +148,10 @@ def _log_startup_diagnostics():
             resolved_ffmpeg_path = ffmpeg_path
             ffmpeg_exists = False
         logger.info(
-            "Voice diagnostics: ffmpeg_path=%s exists=%s downloads_dir=%s",
+            "Voice diagnostics: ffmpeg_path=%s exists=%s temp_audio_dir=%s",
             resolved_ffmpeg_path,
             ffmpeg_exists,
-            DOWNLOADS_DIR.resolve(),
+            TEMP_AUDIO_DIR.resolve(),
         )
     except Exception:
         try:
@@ -393,7 +391,7 @@ class YTDLSource(discord.PCMVolumeTransformer):
 
 
     @classmethod
-    async def from_url(cls, url, *, loop=None, stream=False):
+    async def from_url(cls, url, *, loop=None):
         del loop
         query = (url or "").strip()
         if not query:
@@ -401,7 +399,7 @@ class YTDLSource(discord.PCMVolumeTransformer):
 
         if is_url(query):
             data = await asyncio.wait_for(
-                asyncio.to_thread(ytdl.extract_info, query, download=not stream),
+                asyncio.to_thread(ytdl.extract_info, query, download=True),
                 timeout=50.0,
             )
         else:
@@ -419,7 +417,7 @@ class YTDLSource(discord.PCMVolumeTransformer):
 
             selected_url = entry_to_video_url(selected_entry)
             data = await asyncio.wait_for(
-                asyncio.to_thread(ytdl.extract_info, selected_url, download=not stream),
+                asyncio.to_thread(ytdl.extract_info, selected_url, download=True),
                 timeout=50.0,
             )
 
@@ -432,53 +430,40 @@ class YTDLSource(discord.PCMVolumeTransformer):
             if data is None:
                 raise ValueError("YouTube playlist did not contain any playable entries")
 
-        if stream:
-            filename = data.get("url")
-            if not filename:
-                raise ValueError("YouTube did not return a playable stream URL")
-        else:
-            video_id = data.get("id")
-            mp3_path = DOWNLOADS_DIR / f"{video_id}.mp3" if video_id else None
+        video_id = data.get("id")
+        mp3_path = TEMP_AUDIO_DIR / f"{video_id}.mp3" if video_id else None
+        candidates = []
+        if mp3_path is not None:
+            candidates.append(mp3_path)
 
-            candidates = []
-            if video_id:
-                candidates.append(TEMP_AUDIO_DIR / f"{video_id}.mp3")
-            if mp3_path is not None:
-                candidates.append(mp3_path)
+        prepared = ytdl.prepare_filename(cast(Any, data))
+        if prepared:
+            prepared_path = Path(prepared)
+            candidates.append(prepared_path)
+            candidates.append(prepared_path.with_suffix(".mp3"))
 
-            prepared = ytdl.prepare_filename(cast(Any, data))
-            if prepared:
-                prepared_path = Path(prepared)
-                candidates.append(prepared_path)
-                candidates.append(prepared_path.with_suffix(".mp3"))
+        found = next((
+            candidate for candidate in candidates
+            if candidate.is_file() and candidate.stat().st_size > 0
+        ), None)
 
-            found = next((
-                candidate for candidate in candidates
-                if candidate.is_file() and candidate.stat().st_size > 0
-            ), None)
-
-            if found is None:
-                expected_path = mp3_path or DOWNLOADS_DIR / "<unknown-id>.mp3"
-                raise FileNotFoundError(
-                    f"Downloaded MP3 file was not found locally: {expected_path}"
-                )
-            filename = str(found.resolve())
-            logger.info(
-                "Verified local MP3 path=%s size_bytes=%s",
-                filename,
-                found.stat().st_size,
+        if found is None:
+            expected_path = mp3_path or TEMP_AUDIO_DIR / "<unknown-id>.mp3"
+            raise FileNotFoundError(
+                f"Downloaded MP3 file was not found locally: {expected_path}"
             )
+        filename = str(found.resolve())
+        logger.info(
+            "Verified local MP3 path=%s size_bytes=%s",
+            filename,
+            found.stat().st_size,
+        )
 
         offset = parse_timestamp_seconds(query) if is_url(query) else 0
         source_options = dict(ffmpeg_options)
         if offset:
             source_options["before_options"] = f"-ss {offset}"
-
-        if not stream:
-            filepath = str(Path(filename).resolve())
-        else:
-            filepath = None
-
+        filepath = str(Path(filename).resolve())
         stderr_file = open(FFMPEG_STDERR_LOG_PATH, "ab")
         try:
             audio_source = discord.FFmpegPCMAudio(
@@ -488,8 +473,7 @@ class YTDLSource(discord.PCMVolumeTransformer):
             )
         except Exception:
             stderr_file.close()
-            if not stream:
-                safe_delete_file(str(Path(filename).resolve()))
+            safe_delete_file(str(Path(filename).resolve()))
             raise
 
         try:
@@ -515,7 +499,6 @@ class normal_user(commands.Cog):
     def cog_unload(self):
         """Remove transient audio files when the cog is unloaded."""
         _delete_audio_files(TEMP_AUDIO_DIR)
-        _delete_audio_files(DOWNLOADS_DIR)
 
     @app_commands.command(name="hello", description="Say hello to the bot")
     async def hello(self, interaction: discord.Interaction):
@@ -542,7 +525,7 @@ class normal_user(commands.Cog):
         try:
             loop = asyncio.get_running_loop()
             player = await asyncio.wait_for(
-                YTDLSource.from_url(url, loop=loop, stream=False),
+                YTDLSource.from_url(url, loop=loop),
                 timeout=55.0,
             )
             vc = await self._connect_voice(interaction)

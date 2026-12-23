@@ -1,3 +1,2 @@
 DISCORD_TOKEN='your_discord_token'
 OWNER_ID='your_user_id'
-SERVER_ID='your_server_id'

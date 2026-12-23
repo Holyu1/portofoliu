@@ -5,12 +5,11 @@ from pathlib import Path
 
 import discord
 from discord.ext import commands
-import config
 botlogger = logging.getLogger("bot")
 class MyBot(commands.Bot):
     def __init__(self):
         intents = discord.Intents.default()
-        setattr(intents, "message_content", True)
+        self.message_content = True
         super().__init__(intents=intents, command_prefix=commands.when_mentioned)
 
     async def run_command_unittests(self, reason: str = ""):
@@ -45,29 +44,6 @@ class MyBot(commands.Bot):
 
     async def setup_hook(self):
         await self.load_extension("cogs.normal_user")
-
-        if config.SERVER_ID:
-            guild = discord.Object(id=config.SERVER_ID)
-            try:
-                for command in self.tree.get_commands(guild=None):
-                    self.tree.add_command(command, guild=guild, override=True)
-
-                synced = await self.tree.sync(guild=guild)
-                botlogger.info("Synced %d application commands to guild %d", len(synced), config.SERVER_ID)
-
-                self.tree.clear_commands(guild=None)
-                cleared = await self.tree.sync()
-                botlogger.info("Cleared %d stale global application commands", len(cleared))
-            except discord.Forbidden:
-                botlogger.error(
-                    "Could not sync application commands to guild %d: bot is missing access. "
-                    "Invite the bot to that guild and grant it application.commands access.",
-                    config.SERVER_ID,
-                )
-            except discord.HTTPException as exc:
-                botlogger.exception("Guild application command sync failed: %s", exc)
-            return
-
         try:
             synced = await self.tree.sync()
             botlogger.info("Synced %d application commands globally", len(synced))

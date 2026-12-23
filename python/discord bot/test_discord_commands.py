@@ -50,6 +50,7 @@ from cogs.normal_user import (
     is_url,
     select_most_popular_entry,
     ytdl_format_options,
+    TEMP_AUDIO_DIR,
 )
 
 
@@ -81,7 +82,7 @@ class DiscordCommandTests(unittest.TestCase):
     def create_fake_download(self, video_id):
         """Create a temporary MP3 download fixture and schedule cleanup."""
 
-        path = BOT_DIR / "downloads" / f"{video_id}.mp3"
+        path = TEMP_AUDIO_DIR / f"{video_id}.mp3"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"mock downloaded MP3")
         self.addCleanup(lambda: path.unlink(missing_ok=True))
@@ -313,7 +314,7 @@ class DiscordCommandTests(unittest.TestCase):
             self.assertTrue(extract_mock.call_args_list[1].kwargs["download"])
             self.assertEqual(
                 Path(ffmpeg_source_mock.call_args.args[0]).resolve(),
-                BOT_DIR / "downloads" / "most-popular.mp3",
+                TEMP_AUDIO_DIR / "most-popular.mp3",
             )
             vc.play.assert_called_once()
             interaction.edit_original_response.assert_awaited_once_with(
@@ -357,29 +358,17 @@ class DiscordCommandTests(unittest.TestCase):
 
         asyncio.run(run_test())
 
-    def test_setup_hook_loads_cog_and_syncs_guild_and_global(self):
-        """The setup hook loads the cog and synchronizes guild and global commands."""
+    def test_setup_hook_loads_cog_and_syncs_globally(self):
+        """The setup hook loads the cog and synchronizes global commands."""
+
         async def run_test():
-            original_server_id = config.SERVER_ID
-            config.SERVER_ID = 1513127626229678090
-            try:
-                self.bot.load_extension = AsyncMock()
-                self.bot.tree.sync = AsyncMock(side_effect=[[], []])
-                self.bot.tree.clear_commands = MagicMock()
+            self.bot.load_extension = AsyncMock()
+            self.bot.tree.sync = AsyncMock(return_value=[])
 
-                await self.bot.setup_hook()
+            await self.bot.setup_hook()
 
-                self.bot.load_extension.assert_awaited_once_with("cogs.normal_user")
-                self.assertEqual(self.bot.tree.sync.await_count, 2)
-
-                guild_call = self.bot.tree.sync.await_args_list[0]
-                global_call = self.bot.tree.sync.await_args_list[1]
-                self.assertEqual(guild_call.kwargs["guild"].id, 1513127626229678090)
-                self.assertEqual(global_call.kwargs, {})
-
-                self.bot.tree.clear_commands.assert_called_once_with(guild=None)
-            finally:
-                config.SERVER_ID = original_server_id
+            self.bot.load_extension.assert_awaited_once_with("cogs.normal_user")
+            self.bot.tree.sync.assert_awaited_once_with()
 
         asyncio.run(run_test())
 
@@ -513,7 +502,7 @@ class DiscordCommandTests(unittest.TestCase):
             await self.bot.load_extension("cogs.normal_user")
             cog = self.bot.get_cog("normal_user")
             missing_id = "missing-local-file-contract-test"
-            missing_path = BOT_DIR / "downloads" / f"{missing_id}.mp3"
+            missing_path = TEMP_AUDIO_DIR / f"{missing_id}.mp3"
             missing_path.unlink(missing_ok=True)
 
             vc = SimpleNamespace(
