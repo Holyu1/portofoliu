@@ -632,16 +632,6 @@ class normal_user(commands.Cog):
         return vc
 
 
-    @app_commands.command(name="volume", description="Change the voice playback volume")
-    @app_commands.describe(volume="Volume percentage")
-    async def volume(self, interaction: discord.Interaction, volume: int):
-        vc = getattr(interaction.guild, "voice_client", None)
-        if vc is None:
-            await interaction.response.send_message("Not connected to a voice channel.", ephemeral=True)
-            return
-
-        vc.source.volume = volume / 100
-
     @app_commands.command(name="stop", description="Stop the playback")
     async def stop(self, interaction: discord.Interaction):
         vc = getattr(interaction.guild, "voice_client", None)
