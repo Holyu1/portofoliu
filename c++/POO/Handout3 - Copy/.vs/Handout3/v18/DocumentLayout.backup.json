@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|Handout3\\Handout3.vcxproj|C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\Handout3\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|Handout3\\Handout3.vcxproj|solutionrelative:Handout3\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12ADFA54-3821-4C6A-A338-C4792E17B2D6}|UnitTests\\UnitTests.vcxproj|C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\UnitTests\\UnitTests.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{12ADFA54-3821-4C6A-A338-C4792E17B2D6}|UnitTests\\UnitTests.vcxproj|solutionrelative:UnitTests\\UnitTests.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UnitTests.cpp",
+              "DocumentMoniker": "C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\UnitTests\\UnitTests.cpp",
+              "RelativeDocumentMoniker": "UnitTests\\UnitTests.cpp",
+              "ToolTip": "C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\UnitTests\\UnitTests.cpp",
+              "RelativeToolTip": "UnitTests\\UnitTests.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-08T19:53:13.321Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Source.cpp",
+              "DocumentMoniker": "C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\Handout3\\Source.cpp",
+              "RelativeDocumentMoniker": "Handout3\\Source.cpp",
+              "ToolTip": "C:\\Users\\alexh\\Desktop\\POO\\Handout3 - Copy\\Handout3\\Source.cpp",
+              "RelativeToolTip": "Handout3\\Source.cpp",
+              "ViewState": "AgIAALUAAAAAAAAAAAAAAMQAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-04T17:16:39.251Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

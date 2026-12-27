@@ -1,0 +1,75 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\OOP_Test\\Subiect1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|solutionrelative:OOP_Test\\Subiect1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\OOP_Test\\Cerinte.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|solutionrelative:OOP_Test\\Cerinte.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12ADFA54-3821-4C6A-A338-C4792E17B2D6}|UnitTests\\UnitTests.vcxproj|C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\UnitTests\\UnitTests.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{12ADFA54-3821-4C6A-A338-C4792E17B2D6}|UnitTests\\UnitTests.vcxproj|solutionrelative:UnitTests\\UnitTests.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UnitTests.cpp",
+              "DocumentMoniker": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\UnitTests\\UnitTests.cpp",
+              "RelativeDocumentMoniker": "UnitTests\\UnitTests.cpp",
+              "ToolTip": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\UnitTests\\UnitTests.cpp",
+              "RelativeToolTip": "UnitTests\\UnitTests.cpp",
+              "ViewState": "AgIAAMwAAAAAAAAAAAD4v9YAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-18T16:54:52.953Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Subiect1.cpp",
+              "DocumentMoniker": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\OOP_Test\\Subiect1.cpp",
+              "RelativeDocumentMoniker": "OOP_Test\\Subiect1.cpp",
+              "ToolTip": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\OOP_Test\\Subiect1.cpp",
+              "RelativeToolTip": "OOP_Test\\Subiect1.cpp",
+              "ViewState": "AgIAAMYAAAAAAAAAAADwv9kAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-17T21:21:35.092Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Cerinte.txt",
+              "DocumentMoniker": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\OOP_Test\\Cerinte.txt",
+              "RelativeDocumentMoniker": "OOP_Test\\Cerinte.txt",
+              "ToolTip": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\primite\\S1\\OOP_Test\\Cerinte.txt",
+              "RelativeToolTip": "OOP_Test\\Cerinte.txt",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-11-17T21:21:44.925Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿  UnitTests.cpp
+C:\Users\alexh\Desktop\POO\S2\OOP_Test\Subiect2.cpp(88,22): warning C4244: 'return': conversion from 'double' to 'int', possible loss of data
+  (compiling source file 'UnitTests.cpp')
+  
+C:\Users\alexh\Desktop\POO\S2\OOP_Test\Subiect2.cpp(89,21): warning C4244: 'return': conversion from 'double' to 'int', possible loss of data
+  (compiling source file 'UnitTests.cpp')
+  
+     Creating library C:\Users\alexh\Desktop\POO\S2\x64\Debug\UnitTests.lib and object C:\Users\alexh\Desktop\POO\S2\x64\Debug\UnitTests.exp
+  UnitTests.vcxproj -> C:\Users\alexh\Desktop\POO\S2\x64\Debug\UnitTests.dll

@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mirun\\Downloads\\S3\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{12ADFA54-3821-4C6A-A338-C4792E17B2D6}|UnitTests\\UnitTests.vcxproj|C:\\Users\\mirun\\Downloads\\S3\\UnitTests\\UnitTests.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{12ADFA54-3821-4C6A-A338-C4792E17B2D6}|UnitTests\\UnitTests.vcxproj|solutionrelative:UnitTests\\UnitTests.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|C:\\Users\\mirun\\Downloads\\S3\\OOP_Test\\Subiect3.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|solutionrelative:OOP_Test\\Subiect3.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|C:\\Users\\mirun\\Downloads\\S3\\OOP_Test\\Cerinte.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|solutionrelative:OOP_Test\\Cerinte.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitTests.cpp",
+              "DocumentMoniker": "C:\\Users\\mirun\\Downloads\\S3\\UnitTests\\UnitTests.cpp",
+              "RelativeDocumentMoniker": "UnitTests\\UnitTests.cpp",
+              "ToolTip": "C:\\Users\\mirun\\Downloads\\S3\\UnitTests\\UnitTests.cpp",
+              "RelativeToolTip": "UnitTests\\UnitTests.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-17T10:25:52.339Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Subiect3.cpp",
+              "DocumentMoniker": "C:\\Users\\mirun\\Downloads\\S3\\OOP_Test\\Subiect3.cpp",
+              "RelativeDocumentMoniker": "OOP_Test\\Subiect3.cpp",
+              "ToolTip": "C:\\Users\\mirun\\Downloads\\S3\\OOP_Test\\Subiect3.cpp",
+              "RelativeToolTip": "OOP_Test\\Subiect3.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-17T10:25:41.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Cerinte.txt",
+              "DocumentMoniker": "C:\\Users\\mirun\\Downloads\\S3\\OOP_Test\\Cerinte.txt",
+              "RelativeDocumentMoniker": "OOP_Test\\Cerinte.txt",
+              "ToolTip": "C:\\Users\\mirun\\Downloads\\S3\\OOP_Test\\Cerinte.txt",
+              "RelativeToolTip": "OOP_Test\\Cerinte.txt",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-11-17T10:25:41.51Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\alexh\\Desktop\\POO\\Handout2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|Handout2\\Handout2.vcxproj|C:\\Users\\alexh\\Desktop\\POO\\Handout2\\Handout2\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|Handout2\\Handout2.vcxproj|solutionrelative:Handout2\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Source.cpp",
+              "DocumentMoniker": "C:\\Users\\alexh\\Desktop\\POO\\Handout2\\Handout2\\Source.cpp",
+              "RelativeDocumentMoniker": "Handout2\\Source.cpp",
+              "ToolTip": "C:\\Users\\alexh\\Desktop\\POO\\Handout2\\Handout2\\Source.cpp",
+              "RelativeToolTip": "Handout2\\Source.cpp",
+              "ViewState": "AgIAAAUBAAAAAAAAAAAAAC4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-10-26T13:55:56.302Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

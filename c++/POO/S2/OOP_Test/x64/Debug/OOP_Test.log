@@ -1,0 +1,4 @@
+﻿  Subiect2.cpp
+C:\Users\alexh\Desktop\POO\S2\OOP_Test\Subiect2.cpp(88,22): warning C4244: 'return': conversion from 'double' to 'int', possible loss of data
+C:\Users\alexh\Desktop\POO\S2\OOP_Test\Subiect2.cpp(89,21): warning C4244: 'return': conversion from 'double' to 'int', possible loss of data
+  OOP_Test.vcxproj -> C:\Users\alexh\Desktop\POO\S2\x64\Debug\OOP_Test.exe

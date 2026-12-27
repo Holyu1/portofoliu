@@ -1,0 +1,5 @@
+﻿C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (Lab1_handout.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  Source.cpp
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\Handout1\Lab1_handout\Source.cpp(68,19): warning C4244: 'return': conversion from '__int64' to 'int', possible loss of data
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\Handout1\Lab1_handout\Source.cpp(70,19): warning C4244: 'return': conversion from '__int64' to 'int', possible loss of data
+  Lab1_handout.vcxproj -> C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\Handout1\x64\Debug\Handout1.exe

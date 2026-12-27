@@ -1,0 +1,86 @@
+Mult succes! Timp de lucru efectiv: 1 ora
+
+In urmatoarea ora trebuie sa rezolvati urmatoarele cerinte.
+Vor fi evaluate doar solutiile originale
+Orice incercare de fraudare va duce la pierderea intregului punctaj de seminar
+si implicit la imposibilitatea de a sustine examenul in sesiunea curenta
+
+!!! Se va edita doar fisierul Subiect2.cpp !!!
+
+* 1 punct din oficiu (solutiile ce contin erori de compilare vor primi doar acest punct)
+
+* Cerinta A (testA) - 0.5 puncte
+Adaugati in enumul TipComanda urmatoarele valori:
+	toStay - initializat cu 5
+	toGo - initializat cu 10
+
+Adaugati in clasa ComandaCafea urmatoarele atribute private:
+(numele trebuie sa coincida cu cel specificat mai jos)
+	denumireProdus - vector de caractere alocat dinamic (nu se accepta string)
+	timpDeAsteptare - numar intreg reprezentand timpul de preparare
+	pret - valoare double reprezetand pretul
+	tipComanda - un atribut de tip TipComanda (enumul definit mai devreme)
+			initializat cu toStay
+
+* Cerinta B (testB) - 0.5 puncte
+Adaugati in clasa ComandaCafea urmatoarele atribute speciale (private):
+	timpMaximAsteptare - o valoare intreaga, comuna pentru toate comenzile
+		(toate comenzile vor avea acelasi timp maxim de asteptare),
+		initializata cu 10
+
+* Cerinta C (test C) - 0.5 puncte 
+Modificati constructorul default. Acesta va initializa campurile cu urmatoarele valori:
+	denumireProdus - "Necunoscut"
+	timpDeAsteptare - 2
+	pret - 0
+	tipComanda - toStay
+
+* Cerinta D (test D) - 0.5 puncte
+Modificati constructorul cu 4 parametri (denumireProdus, timpDeAsteptare, pret, tipComanda) astfel:
+	denumireProdus, timpDeAsteptare si pret vor avea valorile primite drept parametri
+	tipComanda (parametrul) va fi int ce va avea valoarea 5 sau 10 
+	si va fi tranformat din int in valoarea specifica din enum
+
+* Cerinta E (test E) - 0.5 puncte
+Creati getteri pentru campurile denumireProdus si pret
+(denumiti getDenumireProdus si getPret)
+Getterul pentru denumire va returna string
+
+* Cerinta F (test F) - 0.5 puncte
+Creati un setter pentru campul timpDeAsteptare
+(denumire setTimpDeAsteptare)
+acesta va valida valoarea astfel incat sa fie strict pozitiva
+si mai mica sau egala decat timpul maxim de asteptare
+
+* Cerinta G (test G) - 0.5 puncte
+Adaugati clasei un constructor de copiere
+(acesta va copia toate campurile clasei)
+
+* Cerinta H (test H) - 0.5 puncte
+Adaugati clasei un destructor pentru a evita memory leaks
+
+* Cerinta I (test I) - 1 punct
+Adaugati in clasa supraincarcarea operatorului de atribuire
+astfel incat sa se evite memory leaks
+acesta permite apel in cascada si evita auto-asignarea
+
+* Cerinta J (test J) - 1 punct
+Adaugati in clasa metoda timpAsteptareOptim() ce returneaza o valoare int
+calculata ca fiind 60% din timpul maxim de asteptare pentru o comanda toGo
+si 70% din timpul maxim pentru o comanda toStay
+
+* Cerinta K (test K) - 1 punct
+Adaugati in clasa metoda STATICA pretMediuCafea() ce primeste drept parametri
+un vector alocat dinamic de obiecte de tip ComandaCafea si un intreg
+reprezentand numarul de elemente al vectorului - in aceasta ordine,
+metoda va returna un double reprezentand pretul mediu al cafelelor din comenzi
+
+* Cerinta L (test L) - 1 punct
+Supraincarcati operatorul de cast explicit la string
+Acesta va returna denumirea ca string
+
+* Cerinta M (test M) - 1 punct 
+Supraincarcati operatorul <
+Apelul va fi de forma: comanda1 < comanda2
+unde comanda1 si comanda2 sunt doua obiecte de tip ComandaCafea
+Operatorul va compara pretul celor doua cafele

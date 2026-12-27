@@ -1,0 +1,7 @@
+﻿  FileName.cpp
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar5\seminar5\FileName.cpp(53,12): error C3867: 'Masina::getAnFabricatie': non-standard syntax; use '&' to create a pointer to member
+      C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar5\seminar5\FileName.cpp(53,12):
+      the template instantiation context (the oldest one first) is
+          C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar5\seminar5\FileName.cpp(53,2):
+          see reference to function template instantiation 'std::basic_ostream<_Elem,_Traits> &std::operator <<(std::basic_ostream<_Elem,_Traits> &,const std::error_code &)' being compiled
+  

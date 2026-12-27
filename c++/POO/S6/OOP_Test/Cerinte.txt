@@ -1,0 +1,92 @@
+Mult succes! Timp de lucru efectiv: 1 ora
+
+In urmatoarea ora trebuie sa rezolvati urmatoarele cerinte.
+Vor fi evaluate doar solutiile originale
+Orice incercare de fraudare va duce la pierderea intregului punctaj de seminar
+si implicit la imposibilitatea de a sustine examenul in sesiunea curenta
+
+!!! Se va edita doar fisierul Subiect6.cpp !!!
+
+* 1 punct din oficiu (solutiile ce contin erori de compilare vor primi doar acest punct)
+
+* Cerinta A (testA) - 0.5 puncte
+Adaugati in enumul TipFilm urmatoarele valori:
+	actiune - initializat cu 1
+	comedie - initializat cu 2
+	sf - initializat cu 3
+	drama - initializat cu 4
+
+Adaugati in clasa Film urmatoarele atribute private:
+(numele trebuie sa coincida cu cel specificat mai jos)
+	titlu - string reprezentand numele filmului
+	tipFilm - un atribut de tip TipFilm (enumul definit mai devreme)
+			initializat cu actiune
+	nrActori - numar intreg reprezentand numarul de actori din distributia filmului
+	distributie - vector alocat dinamic de string reprezetand numele actorilor
+		din distributia filmului
+
+* Cerinta B (testB) - 0.5 puncte
+Adaugati in clasa Film urmatoarele atribute speciale (private):
+	lungimeMinimaNume - o valoare int comuna pentru toate obiectele initializata cu 3
+
+* Cerinta C (test C) - 0.5 puncte 
+Modificati constructorul default. Acesta va initializa campurile cu urmatoarele valori:
+	titlu - "TBD"
+	nrActori - 0
+	distributie - nullptr
+	tipFilm - actiune
+
+* Cerinta D (test D) - 0.5 puncte
+Modificati constructorul cu 2 parametri (string titlu, string tipFilm) astfel:
+	titlu - valoarea primita drept parametru
+	nrActori - 1
+	distributie - vector cu un element a carui valoare este "Anonim"
+	tipFilm - va initializa atributul pe baza stringului primit ("actiune", "comedie", "sf", etc.)
+
+* Cerinta E (test E) - 0.5 puncte
+Creati doi getteri pentru campurile nrActori si distributie
+(denumiti getNrActori si getDistributie)
+Getterul pentru distributie va returna string* si va evita copiile superficiale
+
+* Cerinta F (test F) - 0.5 puncte
+Creati un setter pentru campul distributie, denumit setDistributie
+acesta va primi 2 parametri - noul vector de string si noul numar de elemente
+(in aceasta ordine)
+Setterul va modifica obiectul doar daca toate numele sunt valide
+(lungimea lor este mai mare decat lungimeMinimaNume)
+
+* Cerinta G (test G) - 0.5 puncte
+Adaugati clasei un constructor de copiere
+
+* Cerinta H (test H) - 0.5 puncte
+Adaugati clasei un destructor ce va evita
+memory leaks si dangling pointers
+
+* Cerinta I (test I) - 1 punct
+Adaugati in clasa supraincarcarea operatorului de atribuire
+astfel incat sa se evite memory leaks
+acesta permite apel in cascada si evita auto-asignarea
+
+* Cerinta J (test J) - 1 punct
+Adaugati in clasa metoda tiparireDistributie() ce returneaza un string
+ce reprezinta numele actorilor separati prin virgula si spatiu
+(Ex: pentru vectorul ["Tom Cruise", "Nicole Kidman"] metoda va returna
+"Tom Cruise, Nicole Kidman")
+
+* Cerinta K (test K) - 1 punct
+Adaugati in clasa metoda STATICA numarFilmeSf() ce primeste drept parametri
+un vector alocat dinamic de obiecte de tip Film si un intreg
+reprezentand numarul de elemente al vectorului - in aceasta ordine,
+metoda va returna un int reprezentand numarul de file SF din vector
+
+* Cerinta L (test L) - 1 punct
+Supraincarcati operatorul += ce va permite apeluri de forma
+film += string, si nu accepta apeluri in cascada
+Operatorul va seta titlul filmului cu stringul primit, 
+doar daca titlul filmului este "TBD"
+
+* Cerinta M (test M) - 1 punct 
+Supraincarcati operatorul + al carui apel va fi de forma:
+film + string (unde film este un obiect de tip Film)
+Acesta va returna un string reprezentand titlul filmului concatenat
+cu stringul primit

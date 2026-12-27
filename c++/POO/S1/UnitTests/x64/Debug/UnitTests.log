@@ -1,0 +1,9 @@
+﻿  UnitTests.cpp
+C:\Users\alexh\Desktop\POO\S1\OOP_Test\Subiect1.cpp(117,21): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'UnitTests.cpp')
+  
+C:\Users\alexh\Desktop\POO\S1\OOP_Test\Subiect1.cpp(118,44): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'UnitTests.cpp')
+  
+C:\Users\alexh\Desktop\POO\S1\OOP_Test\Subiect1.cpp(119,1): warning C4715: 'BauturaCalda::calculPret': not all control paths return a value
+  UnitTests.vcxproj -> C:\Users\alexh\Desktop\POO\S1\x64\Debug\UnitTests.dll

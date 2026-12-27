@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\gheor\\Desktop\\S1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|C:\\Users\\gheor\\Desktop\\S1\\OOP_Test\\Subiect1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|OOP_Test\\OOP_Test.vcxproj|solutionrelative:OOP_Test\\Subiect1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Subiect1.cpp",
+              "DocumentMoniker": "C:\\Users\\gheor\\Desktop\\S1\\OOP_Test\\Subiect1.cpp",
+              "RelativeDocumentMoniker": "OOP_Test\\Subiect1.cpp",
+              "ToolTip": "C:\\Users\\gheor\\Desktop\\S1\\OOP_Test\\Subiect1.cpp",
+              "RelativeToolTip": "OOP_Test\\Subiect1.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-18T15:43:38.691Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

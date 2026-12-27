@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\subiecte examen\\iancu\\frizerie\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{577AAF66-8C8E-47D1-92A3-F7E2D49AFE3A}|frizerie\\frizerie.vcxproj|C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\subiecte examen\\iancu\\frizerie\\frizerie\\FileName.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{577AAF66-8C8E-47D1-92A3-F7E2D49AFE3A}|frizerie\\frizerie.vcxproj|solutionrelative:frizerie\\FileName.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FileName.cpp",
+              "DocumentMoniker": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\subiecte examen\\iancu\\frizerie\\frizerie\\FileName.cpp",
+              "RelativeDocumentMoniker": "frizerie\\FileName.cpp",
+              "ToolTip": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\subiecte examen\\iancu\\frizerie\\frizerie\\FileName.cpp",
+              "RelativeToolTip": "frizerie\\FileName.cpp",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAkwNIAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-18T09:26:06.928Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+Mult succes! Timp de lucru efectiv: 1 ora
+
+In urmatoarea ora trebuie sa rezolvati urmatoarele cerinte.
+Vor fi evaluate doar solutiile originale
+Orice incercare de fraudare va duce la pierderea intregului punctaj de seminar
+si implicit la imposibilitatea de a sustine examenul in sesiunea curenta
+
+!!! Se va edita doar fisierul Subiect3.cpp !!!
+
+* 1 punct din oficiu (solutiile ce contin erori de compilare vor primi doar acest punct)
+
+* Cerinta A (testA) - 0.5 puncte
+Adaugati in enumul TipMijlocTransport urmatoarele valori:
+	autobuz - initializat cu 10
+	troleibuz - initializat cu 20
+	tramvai - initializat cu 30
+
+Adaugati in clasa LinieMijlocTransport urmatoarele atribute private:
+(numele trebuie sa coincida cu cel specificat mai jos)
+	indicativ - short reprezetand numarul liniei (ex. 1, 10, 330, etc.)
+	tipMijlocTransport - un atribut de tip TipMijlocTransport (enumul definit mai devreme)
+			initializat cu autobuz
+	nrStatii - numar intreg reprezentand numarul de statii al acelei linii
+	distante - vector alocat dinamic de float reprezentand distantele
+			dintre statii (ATENTIE!!! numarul de distante va fi nrStatii-1)
+			Exemplu: pentru 3 statii vom avea 2 distante
+
+* Cerinta B (testB) - 0.5 puncte
+Adaugati in clasa LinieMijlocTransport urmatorul atribut special (privat):
+	denumireSocietateTransport - string comun pentru toate obiectele initializat cu "STB"
+
+* Cerinta C (test C) - 0.5 puncte 
+Modificati constructorul default. Acesta va initializa campurile cu urmatoarele valori:
+	indicativ - 0
+	nrStatii - 0
+	distante - nullptr
+	tipMijlocTransport - autobuz
+
+* Cerinta D (test D) - 0.5 puncte
+Modificati constructorul cu 3 parametri (indicativ, nrStatii, distante) astfel:
+	pentru atributele primite drept parametri va copia corespunzatori valorile
+	tipMijlocTransport - va initializa atributul cu autobuz
+
+* Cerinta E (test E) - 0.5 puncte
+Creati doi getteri pentru campurile nrStatii si distante
+(denumiti getNrStatii si getDistante)
+Getterul pentru cantitati va returna float* si va evita copiile superficiale
+
+* Cerinta F (test F) - 0.5 puncte
+Creati un setter pentru campul tipMijlocTransport, denumit setTipMijlocTransport
+acesta va primi 1 parametru de tip string ce poate avea valorile
+"autobuz", "troleibuz" sau "tramvai"
+
+* Cerinta G (test G) - 0.5 puncte
+Adaugati clasei un constructor de copiere
+(acesta va copia toate campurile, inclusiv pe cel constant)
+
+* Cerinta H (test H) - 0.5 puncte
+Adaugati clasei un destructor ce va evita
+memory leaks si dangling pointers
+
+* Cerinta I (test I) - 1 punct
+Adaugati in clasa supraincarcarea operatorului de atribuire
+astfel incat sa se evite memory leaks
+acesta permite apel in cascada si evita auto-asignarea
+
+* Cerinta J (test J) - 1 punct
+Adaugati in clasa metoda calculDistantaTotala() ce returneaza
+o valoare double reprezentand distanta totala acoperita de linia respectiva
+
+* Cerinta K (test K) - 1 punct
+Adaugati in clasa metoda STATICA ceaMaiLungaLinie() ce primeste drept parametri
+un vector alocat dinamic de obiecte de tip LinieMijlocTransport si un intreg
+reprezentand numarul de elemente al vectorului - in aceasta ordine,
+metoda va returna un short reprezentand indicativul liniei ce parcurge
+cea mai mare distanta (se poate utiliza metoda definita anterior)
+
+* Cerinta L (test L) - 1 punct
+Supraincarcati operatorul !
+Acesta va returna true daca linia este de troleibuz, dar este operata
+de un autobuz (o linie de troleibuz are indicativul cuprins intre 50 si 99 inclusiv)
+
+* Cerinta M (test M) - 1 punct 
+Supraincarcati operatorul + ce permitea adunarea unui short
+la indicativul liniei, fara a fi comutativ
+rezultatul va fi un short reprezentand indicativul obtinut
+(apelul va fi de forma: obiect + 20)

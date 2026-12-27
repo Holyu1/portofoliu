@@ -1,0 +1,6 @@
+﻿  UnitTests.cpp
+C:\Users\alexh\Desktop\POO\Handout3 - Copy\Handout3\Source.cpp(191,10): error C2440: 'initializing': cannot convert from 'Autoturism *' to 'int'
+  (compiling source file 'UnitTests.cpp')
+      C:\Users\alexh\Desktop\POO\Handout3 - Copy\Handout3\Source.cpp(191,10):
+      There is no context in which this conversion is possible
+  

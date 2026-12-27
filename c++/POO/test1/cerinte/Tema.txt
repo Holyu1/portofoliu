@@ -1,0 +1,88 @@
+Mult succes! Timp de lucru efectiv: 1 ora
+
+In urmatoarea ora trebuie sa rezolvati urmatoarele cerinte.
+Vor fi evaluate doar solutiile originale
+Orice incercare de fraudare va duce la pierderea intregului punctaj de seminar
+si implicit la imposibilitatea de a sustine examenul in sesiunea curenta
+
+!!! Se va edita doar fisierul Subiect1.cpp !!!
+
+* 1 punct din oficiu (solutiile ce contin erori de compilare vor primi doar acest punct)
+
+* Cerinta A (testA) - 0.5 puncte
+Adaugati in enumul TipBautura urmatoarele valori:
+	ceai - initializat cu 100
+	cafea - initializat cu 200
+
+Adaugati in clasa BauturaCalda urmatoarele atribute private:
+(numele trebuie sa coincida cu cel specificat mai jos)
+	denumire - string reprezentand denumirea bauturii create de barista
+	tipBautura - un atribut de tip TipBautura (enumul definit mai devreme)
+			initializat cu cafea
+	nrIngrediente - numar intreg reprezentand numarul de ingrediente necesare
+	cantitatiIngrediente - vector alocat dinamic de int reprezentand cantitatile
+			pentru fiecare ingredient in parte
+
+* Cerinta B (testB) - 0.5 puncte
+Adaugati in clasa BauturaCalda urmatoarele atribute speciale (private):
+	denumireCafenea - o valoare string comuna pentru toate obiectele initializata cu "10ToGo"
+	codCasaDeMarcat - o constanta de tip intreg initializata cu valoarea 1
+
+* Cerinta C (test C) - 0.5 puncte 
+Modificati constructorul default. Acesta va initializa campurile cu urmatoarele valori:
+	denumire - "N/A"
+	nrIngrediente - 0
+	cantitatiIngrediente - nullptr
+	codCasaDeMarcat - 0
+	tipBautura - cafea
+
+* Cerinta D (test D) - 0.5 puncte
+Modificati constructorul cu 3 parametri (codCasaDeMarcat, denumire, tipBautura) astfel:
+	codCasaDeMarcat si denumirea vor avea valorile primite drept parametri
+	nrIngrediente - 1
+	cantitatiIngrediente - vector cu un element a carui valoare este 500
+	tipBautura - va initializa atributul pe baza stringului primit ("ceai" sau "cafea")
+
+* Cerinta E (test E) - 0.5 puncte
+Creati doi getteri pentru campurile nrIngrediente si cantitatiIngrediente
+(denumiti getNrIngrediente si getCantitati)
+Getterul pentru cantitati va returna int* si va evita copiile superficiale
+
+* Cerinta F (test F) - 0.5 puncte
+Creati un setter pentru campul cantitatiIngrediente, denumit setCantitati
+acesta va primi 2 parametri - noul vector si noul numar de elemente
+(in aceasta ordine)
+
+* Cerinta G (test G) - 0.5 puncte
+Adaugati clasei un constructor de copiere
+(acesta va copia toate campurile, inclusiv pe cel constant)
+
+* Cerinta H (test H) - 0.5 puncte
+Adaugati clasei un destructor ce va evita
+memory leaks si dangling pointers
+
+* Cerinta I (test I) - 1 punct
+Adaugati in clasa supraincarcarea operatorului de atribuire
+astfel incat sa se evite memory leaks
+acesta permite apel in cascada si evita auto-asignarea
+
+* Cerinta J (test J) - 1 punct
+Adaugati in clasa metoda calculPret() ce returneaza o valoare float
+acesta va returna pretul dupa urmatoare formula:
+- daca bautura este de tip ceai -> suma cantitatilor / 100 * 5
+- daca bautura este de tip cafea -> suma cantitatilor / 100 * 10
+
+* Cerinta K (test K) - 1 punct
+Adaugati in clasa metoda STATICA ceaMaiIeftinaBautura ce primeste drept parametri
+un vector alocat dinamic de obiecte de tip BauturaCalda si un intreg
+reprezentand numarul de elemente al vectorului - in aceasta ordine,
+metoda va returna un string reprezentand denumirea bauturii ce are
+cel mai mic pret calculat conform cerintei precedente
+
+* Cerinta L (test L) - 1 punct
+Supraincarcati operatorul -- in forma postfixata
+Operatorul va scadea 1 din cantitatea tuturor ingredientelor
+
+* Cerinta M (test M) - 1 punct 
+Supraincarcati operatorul de cast explicit la float
+Acesta va returna pretul bauturii

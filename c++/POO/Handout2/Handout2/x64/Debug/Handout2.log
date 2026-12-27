@@ -1,0 +1,3 @@
+﻿  Source.cpp
+C:\Users\alexh\Desktop\POO\Handout2\Handout2\Source.cpp(174,10): warning C4101: 'j': unreferenced local variable
+  Handout2.vcxproj -> C:\Users\alexh\Desktop\POO\Handout2\x64\Debug\Handout2.exe

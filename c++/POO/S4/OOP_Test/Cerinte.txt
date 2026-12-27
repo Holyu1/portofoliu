@@ -1,0 +1,87 @@
+Mult succes! Timp de lucru efectiv: 1 ora
+
+In urmatoarea ora trebuie sa rezolvati urmatoarele cerinte.
+Vor fi evaluate doar solutiile originale
+Orice incercare de fraudare va duce la pierderea intregului punctaj de seminar
+si implicit la imposibilitatea de a sustine examenul in sesiunea curenta
+
+!!! Se va edita doar fisierul Subiect4.cpp !!!
+
+* 1 punct din oficiu (solutiile ce contin erori de compilare vor primi doar acest punct)
+
+* Cerinta A (testA) - 0.5 puncte
+Adaugati in enumul TipBilet urmatoarele valori:
+	unaCalatorie - initializat cu 1
+	abonamentLunar - initializat cu 10
+	abonamentAnual - initializat cu 100
+
+Adaugati in clasa BiletTransportComun urmatoarele atribute private:
+(numele trebuie sa coincida cu cel specificat mai jos)
+	titular - vector de caractere alocat dinamic (nu se accepta string)
+	validat - un bool ce este true daca biletul a fost validat
+	pret - valoare double reprezetand pretul
+	tipBilet - un atribut de tip TipBilet (enumul definit mai devreme)
+			initializat cu unaCalatorie
+
+* Cerinta B (testB) - 0.5 puncte
+Adaugati in clasa BiletTransportComun urmatoarele atribute speciale (private):
+	serieUnica - o valoare constanta intreaga initializata cu 1
+
+* Cerinta C (test C) - 0.5 puncte 
+Modificati constructorul default. Acesta va initializa campurile cu urmatoarele valori:
+	titular - "Anonim"
+	validat - false
+	pret - 0
+	tipBilet - unaCalatorie
+
+* Cerinta D (test D) - 0.5 puncte
+Modificati constructorul cu 4 parametri (titular, validat, pret, tipBilet) astfel:
+	titular, validat, pret vor avea valorile primite drept parametri
+	tipBilet va fi int ce va avea valoarea 1, 10 sau 100 
+	si va fi tranformat din int in valoarea specifica din enum
+
+* Cerinta E (test E) - 0.5 puncte
+Creati getteri pentru campurile titular si serieUnica
+(denumiti getTitular si getSerieUnica)
+Getterul pentru titular va returna un deep copy
+
+* Cerinta F (test F) - 0.5 puncte
+Creati un setter pentru campul validat
+(denumire setValidat)
+
+* Cerinta G (test G) - 0.5 puncte
+Adaugati clasei un constructor de copiere
+(acesta va copia toate campurile clasei)
+
+* Cerinta H (test H) - 0.5 puncte
+Adaugati clasei un destructor pentru a evita memory leaks
+
+* Cerinta I (test I) - 1 punct
+Adaugati in clasa supraincarcarea operatorului de atribuire
+astfel incat sa se evite memory leaks
+acesta permite apel in cascada si evita auto-asignarea
+
+* Cerinta J (test J) - 1 punct
+Adaugati in clasa metoda controlBilet() ce returneaza o valoare de tip bool
+ce este true in urmatoarele situatii:
+- daca biletul este de tip unaCalatorie, acesta trebuie sa fie si validat
+- daca biletul este de tip abonament lunar sau anual nu conteaza daca
+	este validat sau nu
+
+* Cerinta K (test K) - 1 punct
+Adaugati in clasa metoda statica numarContravenienti() ce primeste drept parametri
+un vector alocat dinamic de obiecte de tip BiletTransportComun si un intreg
+reprezentand numarul de elemente al vectorului - in aceasta ordine,
+metoda va returna un intreg reprezentand numarul de bilete nevalidate
+(se poate utiliza metoda creata anterior)
+
+* Cerinta L (test L) - 1 punct
+Supraincarcati operatorul de negatie
+Acesta va returna true daca biletul este validat
+(apelul va fi de forma !obiect)
+
+* Cerinta M (test M) - 1 punct 
+Supraincarcati operatorul ==
+Apelul va fi de forma "bilet1 == bilet2" 
+acesta va returna true daca toate campurile sunt egale
+exceptand campul serieUnica

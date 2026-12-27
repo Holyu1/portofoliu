@@ -1,0 +1,4 @@
+﻿  Subiect1.cpp
+C:\Users\alexh\Desktop\POO\S1\OOP_Test\Subiect1.cpp(117,21): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+C:\Users\alexh\Desktop\POO\S1\OOP_Test\Subiect1.cpp(118,44): warning C4244: 'return': conversion from 'double' to 'float', possible loss of data
+  OOP_Test.vcxproj -> C:\Users\alexh\Desktop\POO\S1\x64\Debug\OOP_Test.exe

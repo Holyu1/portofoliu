@@ -1,0 +1,8 @@
+﻿  UnitTests.cpp
+C:\Users\alexh\Desktop\POO\Handout1\Lab1_handout\Source.cpp(75,15): warning C4244: '=': conversion from '__int64' to 'int', possible loss of data
+  (compiling source file 'UnitTests.cpp')
+  
+C:\Users\alexh\Desktop\POO\Handout1\Lab1_handout\Source.cpp(77,15): warning C4244: '=': conversion from '__int64' to 'int', possible loss of data
+  (compiling source file 'UnitTests.cpp')
+  
+  UnitTests.vcxproj -> C:\Users\alexh\Desktop\POO\Handout1\x64\Debug\UnitTests.dll

@@ -1,0 +1,88 @@
+Mult succes! Timp de lucru efectiv: 1 ora
+
+In urmatoarea ora trebuie sa rezolvati urmatoarele cerinte.
+Vor fi evaluate doar solutiile originale
+Orice incercare de fraudare va duce la pierderea intregului punctaj de seminar
+si implicit la imposibilitatea de a sustine examenul in sesiunea curenta
+
+!!! Se va edita doar fisierul Subiect5.cpp !!!
+
+* 1 punct din oficiu (solutiile ce contin erori de compilare vor primi doar acest punct)
+
+* Cerinta A (testA) - 0.5 puncte
+Adaugati in enumul TipBilet urmatoarele valori:
+	pretIntreg - initializat cu 100
+	reducereStudent - initializat cu 50
+
+Adaugati in clasa BiletFilm urmatoarele atribute private:
+(numele trebuie sa coincida cu cel specificat mai jos)
+	numeFilm - string reprezentand numele filmului pentru care se cumpara biletul
+	tipBilet - un atribut de tip TipBilet (enumul definit mai devreme)
+			initializat cu pretIntreg
+	nrLocuri - numar intreg reprezentand numarul de locuri din sala
+	locuriOcupate - vector alocat dinamic de bool reprezentand statusul
+		locurilor (un element true va insemna ca acel loc este ocupat)
+
+* Cerinta B (testB) - 0.5 puncte
+Adaugati in clasa BiletFilm urmatorul atribut special (privat):
+	idBilet - intreg constant initializat cu 0
+
+* Cerinta C (test C) - 0.5 puncte 
+Modificati constructorul default. Acesta va initializa campurile cu urmatoarele valori:
+	idBilet - 1
+	numeFilm - "N/A"
+	nrLocuri - 0
+	locuriOcupate - nullptr
+	tipBilet - pretIntreg
+
+* Cerinta D (test D) - 0.5 puncte
+Modificati constructorul cu 3 parametri (idBilet, nrLocuri, locuriOcupate) astfel:
+	pentru atributele primite drept parametri va copia corespunzatori valorile
+	numeFilm - "N/A"
+	tipBilet - pretIntreg
+
+* Cerinta E (test E) - 0.5 puncte
+Creati doi getteri pentru campurile nrLocuri si locuriOcupate
+(denumiti getNrLocuri si getLocuriOcupate)
+Getterul pentru locuri va returna bool* si va evita copiile superficiale
+
+* Cerinta F (test F) - 0.5 puncte
+Creati un setter pentru campul tipBilet, denumit setTipBilet
+acesta va primi 1 parametru de tip bool denumit "esteRedus"
+daca acest parametru este true tipBilet va fi reducereStudent
+altfel va fi pretIntreg
+
+* Cerinta G (test G) - 0.5 puncte
+Adaugati clasei un constructor de copiere
+(acesta va copia toate campurile, inclusiv pe cel constant)
+
+* Cerinta H (test H) - 0.5 puncte
+Adaugati clasei un destructor ce va evita
+memory leaks si dangling pointers
+
+* Cerinta I (test I) - 1 punct
+Adaugati in clasa supraincarcarea operatorului de atribuire
+astfel incat sa se evite memory leaks
+acesta permite apel in cascada si evita auto-asignarea
+
+* Cerinta J (test J) - 1 punct
+Adaugati in clasa metoda soldOut() ce returneaza
+true daca toate locurile sunt ocupate sau daca
+vectorul de locuri este null
+
+* Cerinta K (test K) - 1 punct
+Adaugati in clasa metoda STATICA numarSpectatoriStudenti() ce primeste
+drept parametri un vector alocat dinamic de obiecte de tip BiletFilm
+si un intreg reprezentand numarul de elemente al vectorului - in aceasta ordine,
+metoda va returna un int reprezentand cate bilete cu reducere pentru
+studenti au fost vandute
+
+* Cerinta L (test L) - 1 punct
+Supraincarcati operatorul !
+Acesta va returna un obiect de tip BiletFilm ce are tipul de bilet modificat
+(daca tipBilet este pretIntreg acesta va deveni reducereStudent si invers)
+
+* Cerinta M (test M) - 1 punct 
+Supraincarcati operatorul != ce permite comparare a doua bilete
+acesta va returna true daca cele doua filme au nume diferite
+(apelul va fi de forma: obiect1 != obiect2)

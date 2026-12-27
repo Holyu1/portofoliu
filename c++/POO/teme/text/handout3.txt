@@ -1,0 +1,135 @@
+handout3
+#include <iostream>
+#include <string>
+using namespace std;
+bool fisierDeschis = true;
+
+enum tipAplicatie { };
+
+class Autoturism
+{
+public:
+	string marca;
+	string model;
+	int putere;
+	double pret;
+
+	Autoturism()
+	{
+	}
+
+	Autoturism(string marca, string model, int putere)
+	{
+	}
+
+	void discount(int procent)
+	{
+	}
+
+	void seteazaNumarInmatriculare(char numar[])
+	{
+	}
+
+	char* obtineNumarInmatriculare()
+	{
+		return nullptr;
+	}
+};
+
+//ATENTIE!!!
+//Sunt punctate doar solutiile originale si individuale
+//Orice incercare de frauda va duce la pierderea intregului punctaj de la seminar
+//Signatura functiilor nu se poate modifica, doar continului lor
+
+//1. Functia de mai jos primeste drept parametri doua variabile de tip int
+//modificati modalitatea de transmitere a parametrilor astfel incat
+//cele doua valori sa fie interschimbate la iesirea din functie
+//apelul se va face de forma: interschimbare(x, y)
+//unde x si y sunt 2 intregi
+//Observatie: signatura acestei functii TREBUIE modificata
+void interschimbare(int valoare1, int valoare2)
+{
+}
+
+//2. Functia de mai jos returneaza o variabila de tipul enumeratie
+//(tipAplicatie, enum definit mai sus)
+//modificati enumul astfel incat acesta sa aiba trei valori posibile
+//Acestea sunt: 5 - aplicatieWeb, 10 - aplicatieMobila, 15 - aplicatieDesktop
+//functia primeste drept parametru un string dintre cele de mai sus
+//("aplicatieWeb", "aplicatieMobila", etc) si returneaza valoarea din enum
+//corespunzatoare ei
+tipAplicatie modificare_enum(string tip) 
+{
+	return (tipAplicatie)0;
+}
+
+//3. Modificati constructorul implicit din clasa Autoturism de mai sus
+//acesta va initializa marca cu "Necunoscuta", modelul cu "Necunoscut"
+//puterea cu 0 si pretul cu 5000
+
+//------------------------------------
+
+//4. Modificati constructorul cu 3 parametri: marca, model, putere
+//acesta va initializa cele 3 atribute cu valorile primite
+//pretul va fi setat la fel ca in celalalt constructor ca fiind 5000
+
+//------------------------------------
+
+//5. Modificati metoda discount pentru a acorda un discount din pret
+//discountul este in procente si poate fi intre 1% si 50%
+//functia modifica pretul cu valoarea sa dupa aplicarea discountului
+
+//------------------------------------
+
+//6. Adaugati un destructor in clasa care seteaza variabila globala
+//fisierDeschis pe false
+
+//------------------------------------
+
+//7. Adaugati clasei un atribut nou numit numarInmatriculare
+//acesta este un sir de caractere alocat static de lungime maxima 9
+//Modificati metodele seteazaNumarInmatriculare si obtineNumarInmatriculare
+//astfel incat sa modifice respectiv sa returneze valoarea acestui nou camp
+
+//------------------------------------
+
+//8. Functia de mai jos primeste drept parametru un vector static de masini
+//reprezentand o flota de autoturisme si numarul sau de elemente
+//calculati si returnati valoarea totala a flotei de autoturisme
+//prin adunarea preturilor masinilor din flota
+double calcul_valoare_flota(Autoturism masini[], int nr_masini)
+{
+	return 0;
+}
+
+//9. Functia de mai jos primeste drept parametri un vector alocat dinamic 
+//de pointeri la Autoturism impreuna cu numarul de elemente.
+//Returnati valoarea celei mai scumpe masini din acel vector
+double cea_mai_tare_din_parcare(Autoturism** vector, int nr_masini)
+{
+	return 0.0f;
+}
+
+//10. Functia de mai jos primeste drept parametri o matrice
+//de pointeri la Autoturism impreuna cu numarul de linii si de coloane
+//Matricea reprezinta cum sunt dispuse masinile intr-o parcare
+//Un element null inseamna ca pe acel loc de parcare nu este nicio masina
+//Functia va returna o matrice a locurilor de parcare astfel
+//100 90 60
+//0 160 75
+//0 90 0
+//Explicatii: Parcarea are 3 linii si cate 3 locuri de parcare pe fiecare linie
+//Pe prima linie sunt parcate 3 masini cu putere de 100, 90 si respectiv 60 cai putere
+//pe a doua linie primul loc este neocupat, iar urmatoarele doua locuri
+//sunt ocupate de doua masini cu 160, respectiv 75 de cai putere, s.a.m.d.
+int** locuri_libere(Autoturism*** matrice, int nrLinii, int nrColoane) 
+{
+	return nullptr;
+}
+
+int main() 
+{
+	//Playgroud
+	//Testati aici functiile dorite si folositi debugger-ul pentru eventualele probleme
+	//Test here the functions that you need and use the debugger to identify the problems
+}

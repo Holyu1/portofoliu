@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\Handout4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|Handout4\\Handout4.vcxproj|C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\Handout4\\Handout4\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5946BD4C-1A70-4F4B-A85F-A5AE39916BA7}|Handout4\\Handout4.vcxproj|solutionrelative:Handout4\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Source.cpp",
+              "DocumentMoniker": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\Handout4\\Handout4\\Source.cpp",
+              "RelativeDocumentMoniker": "Handout4\\Source.cpp",
+              "ToolTip": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\Handout4\\Handout4\\Source.cpp",
+              "RelativeToolTip": "Handout4\\Source.cpp",
+              "ViewState": "AgIAALQAAAAAAAAAAAAAAJgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-09T12:37:52.906Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

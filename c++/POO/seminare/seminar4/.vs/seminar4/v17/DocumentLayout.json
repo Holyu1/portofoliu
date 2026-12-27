@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\seminarii\\seminar4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{15FA71D5-0231-4730-98A1-D59CD4F610A2}|seminar4\\seminar4.vcxproj|C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\seminarii\\seminar4\\seminar4\\seminar4.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{15FA71D5-0231-4730-98A1-D59CD4F610A2}|seminar4\\seminar4.vcxproj|solutionrelative:seminar4\\seminar4.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "seminar4.cpp",
+              "DocumentMoniker": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\seminarii\\seminar4\\seminar4\\seminar4.cpp",
+              "RelativeDocumentMoniker": "seminar4\\seminar4.cpp",
+              "ToolTip": "C:\\Users\\Iulia\\Documents\\Facultate\\sem1\\eu\\POO\\seminarii\\seminar4\\seminar4\\seminar4.cpp",
+              "RelativeToolTip": "seminar4\\seminar4.cpp",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAjwGsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-10-23T12:04:04.613Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

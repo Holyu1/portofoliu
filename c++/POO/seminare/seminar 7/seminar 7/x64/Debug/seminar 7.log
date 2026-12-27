@@ -1,0 +1,8 @@
+﻿  seminar7.cpp
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar 7\seminar 7\seminar7.cpp(7,2): error C2065: 'Student': undeclared identifier
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar 7\seminar 7\seminar7.cpp(7,10): error C2146: syntax error: missing ';' before identifier 's'
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar 7\seminar 7\seminar7.cpp(7,10): error C2065: 's': undeclared identifier
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar 7\seminar 7\seminar7.cpp(8,2): error C2065: 's': undeclared identifier
+C:\Users\Iulia\Documents\Facultate\sem1\eu\POO\seminarii\seminar 7\seminar 7\seminar7.cpp(9,2): error C2065: 's': undeclared identifier
+  student.cpp
+  Generating Code...

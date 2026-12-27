@@ -1,0 +1,9 @@
+{
+  "scenarioId": "CppBuildToolsUpgrade",
+  "operationId": "0b912924-4701-4a4c-9857-c2acd3a7970e",
+  "description": "Upgrade MSVC (C\u002B\u002B) Build Tools to the latest version and/or resolve C/C\u002B\u002B build issues.",
+  "startTime": "2026-11-08T13:24:15.0191849Z",
+  "lastUpdateTime": "2026-11-08T13:24:15.0331271Z",
+  "properties": {},
+  "folderPath": ""
+}
