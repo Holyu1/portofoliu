@@ -2,15 +2,19 @@ import asyncio
 import audioop
 import importlib
 import importlib.metadata
+import itertools
 import logging
 import os
 import re
 import shutil
 import tempfile
+import threading
 import time
 import urllib.parse
+from collections import deque
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Callable, cast
 
 import discord
 import yt_dlp as youtube_dl
@@ -85,7 +89,9 @@ ytdl_format_options = {
     }],
 }
 ffmpeg_options = {'options': '-vn', 'executable': ffmpeg_path}
-
+COOKIES_PATH = PROJECT_DIR / "cooki.txt"
+if COOKIES_PATH.is_file():
+    ytdl_format_options["cookiefile"] = str(COOKIES_PATH)
 ytdl = youtube_dl.YoutubeDL(cast(Any, ytdl_format_options))
 _startup_diagnostics_logged = False
 
@@ -130,8 +136,8 @@ def _log_startup_diagnostics():
                     module_name,
                     version,
                 )
-            except Exception as exc:
-                logger.info("Voice diagnostics: %s import=unavailable error=%s", module_name, exc)
+            except Exception:
+                logger.info("Voice diagnostics: %s import=unavailable error=%s", module_name, Exception)
 
         try:
             resolved_ffmpeg_path = shutil.which(os.fspath(ffmpeg_path))
@@ -172,9 +178,9 @@ class AudioSourceMonitor(discord.AudioSource):
     def read(self):
         try:
             frame = self.source.read()
-        except Exception as exc:
+        except Exception:
             try:
-                logger.warning("Audio source read failed: %s", exc)
+                logger.warning("Audio source read failed: %s", Exception)
             except Exception:
                 pass
             return b""
@@ -196,9 +202,9 @@ class AudioSourceMonitor(discord.AudioSource):
                             logger.warning("FFmpeg produced only silence")
                     except Exception:
                         pass
-        except Exception as exc:
+        except Exception:
             try:
-                logger.warning("Could not inspect an audio frame: %s", exc)
+                logger.warning("Could not inspect an audio frame: %s", Exception)
             except Exception:
                 pass
         return frame
@@ -206,9 +212,9 @@ class AudioSourceMonitor(discord.AudioSource):
     def cleanup(self):
         try:
             return self.source.cleanup()
-        except Exception as exc:
+        except Exception:
             try:
-                logger.warning("Audio source cleanup failed: %s", exc)
+                logger.warning("Audio source cleanup failed: %s", Exception)
             except Exception:
                 pass
             return None
@@ -329,7 +335,19 @@ def _log_voice_telemetry(voice_client, stage):
     )
 
 
-def after_playback(error, filepath=None, voice_client=None, title=None, stderr_file=None):
+def after_playback(
+    error,
+    filepath=None,
+    voice_client=None,
+    title=None,
+    stderr_file=None,
+    *,
+    on_finished: Callable[[Any], Any] | None = None,
+    loop: asyncio.AbstractEventLoop | None = None,
+    release_filepath: Callable[[str], bool] | None = None,
+    register_future: Callable[[Any], None] | None = None,
+    unregister_future: Callable[[Any], None] | None = None,
+):
     if error:
         logger.error("Voice audio player failed for %r: %s", title, error)
     else:
@@ -355,7 +373,65 @@ def after_playback(error, filepath=None, voice_client=None, title=None, stderr_f
             logger.warning("Could not close the FFmpeg stderr log: %s", exc)
 
     if filepath:
-        safe_delete_file(str(filepath))
+        should_delete = True
+        if callable(release_filepath):
+            try:
+                should_delete = bool(release_filepath(str(filepath)))
+            except Exception:
+                logger.warning("Could not release tracked audio filepath", exc_info=True)
+                should_delete = True
+        if should_delete:
+            safe_delete_file(str(filepath))
+
+    if on_finished is not None and loop is not None:
+        if loop.is_closed():
+            logger.debug("Skipping global queue advancement because the event loop is closed")
+            return
+
+        coro = None
+        try:
+            coro = on_finished(error)
+            future = asyncio.run_coroutine_threadsafe(coro, loop)
+        except Exception:
+            if coro is not None and asyncio.iscoroutine(coro):
+                coro.close()
+            logger.exception("Could not schedule global queue advancement")
+            return
+
+        if callable(register_future):
+            register_future(future)
+
+        def _finalize_future(completed_future):
+            if callable(unregister_future):
+                unregister_future(completed_future)
+            if completed_future.cancelled():
+                return
+            exc = completed_future.exception()
+            if exc is not None:
+                logger.error("Global queue advancement failed: %s", exc, exc_info=exc)
+
+        future.add_done_callback(_finalize_future)
+
+
+@dataclass
+class QueuedTrack:
+    owner_id: int
+    player: "YTDLSource"
+    title: str
+    guild: Any
+    voice_channel: Any
+    requester: Any
+    interaction: Any
+
+
+def _same_guild(guild_a: Any, guild_b: Any) -> bool:
+    if guild_a is None or guild_b is None:
+        return False
+    id_a = getattr(guild_a, "id", None)
+    id_b = getattr(guild_b, "id", None)
+    if id_a is not None and id_b is not None:
+        return id_a == id_b
+    return guild_a is guild_b
 
 
 class YTDLSource(discord.PCMVolumeTransformer):
@@ -372,8 +448,8 @@ class YTDLSource(discord.PCMVolumeTransformer):
         self.filepath = None
         self.stderr_file: Any = None
 
-    def cleanup(self):
-        """Clean up FFmpeg resources and delete the transient local MP3."""
+    def cleanup(self, *, delete_file: bool = True):
+        """Clean up FFmpeg resources and optionally delete the transient local MP3."""
         try:
             super().cleanup()
         except Exception:
@@ -386,7 +462,7 @@ class YTDLSource(discord.PCMVolumeTransformer):
                 self.stderr_file.close()
             except Exception:
                 pass
-        if self.filepath:
+        if delete_file and self.filepath:
             safe_delete_file(str(self.filepath))
 
 
@@ -495,9 +571,131 @@ class YTDLSource(discord.PCMVolumeTransformer):
 class normal_user(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
+        self._queue: deque[QueuedTrack] = deque()
+        self._queue_lock = asyncio.Lock()
+        self._queue_lock_loop: asyncio.AbstractEventLoop | None = None
+        self._active_item: QueuedTrack | None = None
+        self._active_vc: Any = None
+        self._active_guild: Any = None
+        self._active_channel: Any = None
+        self._playback_generation = 0
+        self._owner_ids = itertools.count(1)
+        self._file_lock = threading.Lock()
+        self._file_owners: dict[str, set[int]] = {}
+        self._pending_futures: set[Any] = set()
+        self._unloading = False
+
+    def _get_queue_lock(self) -> asyncio.Lock:
+        """Return the global queue lock bound to the currently running event loop."""
+        current_loop = asyncio.get_running_loop()
+        if self._queue_lock_loop is not current_loop:
+            self._queue_lock = asyncio.Lock()
+            self._queue_lock_loop = current_loop
+        return self._queue_lock
+
+    def _reserve_filepath(self, filepath: str | None, owner_id: int) -> None:
+        if not filepath:
+            return
+        resolved = str(Path(filepath).resolve())
+        with self._file_lock:
+            self._file_owners.setdefault(resolved, set()).add(owner_id)
+
+    def _release_filepath(self, filepath: str | None, owner_id: int) -> bool:
+        if not filepath:
+            return False
+        resolved = str(Path(filepath).resolve())
+        with self._file_lock:
+            owners = self._file_owners.get(resolved)
+            if not owners or owner_id not in owners:
+                return False
+            owners.discard(owner_id)
+            if not owners:
+                self._file_owners.pop(resolved, None)
+                return True
+            return False
+
+    def _register_future(self, future: Any) -> None:
+        with self._file_lock:
+            self._pending_futures.add(future)
+
+    def _unregister_future(self, future: Any) -> None:
+        with self._file_lock:
+            self._pending_futures.discard(future)
+
+    def _is_vc_busy(self, vc: Any) -> bool:
+        if vc is None:
+            return False
+        is_playing = getattr(vc, "is_playing", None)
+        is_paused = getattr(vc, "is_paused", None)
+        return bool(
+            (callable(is_playing) and is_playing())
+            or (callable(is_paused) and is_paused())
+        )
+
+    def _cleanup_player(self, player: Any, owner_id: int) -> None:
+        if player is None:
+            return
+        filepath = getattr(player, "filepath", None)
+        delete_file = self._release_filepath(filepath, owner_id) if filepath else False
+        try:
+            player.cleanup(delete_file=delete_file)
+        except TypeError:
+            try:
+                player.cleanup()
+            except Exception:
+                logger.debug("Could not clean up audio player", exc_info=True)
+        except Exception:
+            logger.debug("Could not clean up audio player", exc_info=True)
+        stderr_file = getattr(player, "stderr_file", None)
+        if stderr_file is not None:
+            try:
+                stderr_file.close()
+            except Exception:
+                logger.debug("Could not close audio player stderr log", exc_info=True)
+        if delete_file and filepath:
+            safe_delete_file(str(filepath))
+
+    def _cleanup_track(self, item: QueuedTrack | None) -> None:
+        if item is None:
+            return
+        self._cleanup_player(item.player, item.owner_id)
+
+    def _clear_active_state(self) -> tuple[QueuedTrack | None, Any, Any, Any]:
+        active = (
+            self._active_item,
+            self._active_vc,
+            self._active_guild,
+            self._active_channel,
+        )
+        self._active_item = None
+        self._active_vc = None
+        self._active_guild = None
+        self._active_channel = None
+        return active
 
     def cog_unload(self):
-        """Remove transient audio files when the cog is unloaded."""
+        """Clear global queue, cancel pending transitions, and remove transient audio files."""
+        self._unloading = True
+        self._playback_generation += 1
+
+        with self._file_lock:
+            pending = list(self._pending_futures)
+            self._pending_futures.clear()
+        for future in pending:
+            if not future.done():
+                future.cancel()
+
+        active_item, _active_vc, _active_guild, _active_channel = self._clear_active_state()
+        queued_items = list(self._queue)
+        self._queue.clear()
+
+        self._cleanup_track(active_item)
+        for item in queued_items:
+            self._cleanup_track(item)
+
+        with self._file_lock:
+            self._file_owners.clear()
+
         _delete_audio_files(TEMP_AUDIO_DIR)
 
     @app_commands.command(name="hello", description="Say hello to the bot")
@@ -521,30 +719,69 @@ class normal_user(commands.Cog):
         await interaction.response.defer(thinking=True)
 
         player = None
-        playback_started = False
+        owner_id = next(self._owner_ids)
+        ownership_transferred = False
         try:
             loop = asyncio.get_running_loop()
             player = await asyncio.wait_for(
                 YTDLSource.from_url(url, loop=loop),
                 timeout=55.0,
             )
-            vc = await self._connect_voice(interaction)
-            if vc is None:
-                return
-
-            vc.play(
-                player,
-                after=lambda error: after_playback(
-                    error,
-                    getattr(player, "filepath", None),
-                    voice_client=vc,
-                    title=player.title,
-                    stderr_file=getattr(player, "stderr_file", None),
-                ),
+            self._reserve_filepath(getattr(player, "filepath", None), owner_id)
+            item = QueuedTrack(
+                owner_id=owner_id,
+                player=player,
+                title=player.title or url,
+                guild=interaction.guild,
+                voice_channel=voice_state.channel,
+                requester=interaction.user,
+                interaction=interaction,
             )
-            playback_started = True
-            _log_voice_telemetry(vc, "playback_started")
-            await interaction.edit_original_response(content=f"Now playing: {player.title}")
+
+            lock = self._get_queue_lock()
+            async with lock:
+                if self._unloading:
+                    await interaction.edit_original_response(
+                        content="Bot is shutting down; could not queue this track."
+                    )
+                    return
+
+                caller_guild_vc = getattr(interaction.guild, "voice_client", None)
+                busy = (
+                    self._active_item is not None
+                    or self._is_vc_busy(self._active_vc)
+                    or self._is_vc_busy(caller_guild_vc)
+                )
+                if busy:
+                    if self._active_vc is None and self._is_vc_busy(caller_guild_vc):
+                        self._active_vc = caller_guild_vc
+                        self._active_guild = interaction.guild
+                        self._active_channel = getattr(caller_guild_vc, "channel", None)
+                    self._queue.append(item)
+                    position = len(self._queue)
+                    ownership_transferred = True
+                    reply = f"Added to queue (#{position}): {item.title}"
+                else:
+                    self._active_item = item
+                    self._active_guild = item.guild
+                    self._active_channel = item.voice_channel
+                    try:
+                        vc = await self._connect_voice_for_target(
+                            item.guild,
+                            item.voice_channel,
+                            previous_vc=None,
+                            previous_guild=None,
+                        )
+                        if vc is None:
+                            raise RuntimeError("Could not connect to the voice channel.")
+                        self._start_playback_locked(vc, item, loop)
+                        ownership_transferred = True
+                        reply = f"Now playing: {item.title}"
+                    except Exception:
+                        self._clear_active_state()
+                        raise
+
+            await interaction.edit_original_response(content=reply)
         except asyncio.TimeoutError:
             await interaction.edit_original_response(
                 content="YouTube took too long to respond. Please try again."
@@ -571,21 +808,146 @@ class normal_user(commands.Cog):
                 content=f"Could not play that YouTube URL: {exc}"
             )
         finally:
-            if player is not None and not playback_started:
-                try:
-                    player.cleanup()
-                except Exception:
-                    logger.debug("Could not clean up an unstarted audio player", exc_info=True)
-                stderr_file = getattr(player, "stderr_file", None)
-                if stderr_file is not None:
-                    try:
-                        stderr_file.close()
-                    except Exception:
-                        logger.debug("Could not close the unstarted player's stderr log", exc_info=True)
+            if player is not None and not ownership_transferred:
+                self._cleanup_player(player, owner_id)
 
-    async def _connect_voice(self, interaction: discord.Interaction):
-        voice_channel = interaction.user.voice.channel
-        vc = getattr(interaction.guild, "voice_client", None)
+    def _start_playback_locked(
+        self,
+        vc: Any,
+        item: QueuedTrack,
+        loop: asyncio.AbstractEventLoop,
+    ) -> None:
+        """Begin playback on vc for item while holding the global queue lock."""
+        self._playback_generation += 1
+        generation = self._playback_generation
+        filepath = getattr(item.player, "filepath", None)
+        stderr_file = getattr(item.player, "stderr_file", None)
+        owner_id = item.owner_id
+        title = item.title
+
+        def _after_callback(error):
+            after_playback(
+                error,
+                filepath,
+                voice_client=vc,
+                title=title,
+                stderr_file=stderr_file,
+                on_finished=lambda err, gen=generation: self._advance_after_playback(gen, err),
+                loop=loop,
+                release_filepath=lambda fp, oid=owner_id: self._release_filepath(fp, oid),
+                register_future=self._register_future,
+                unregister_future=self._unregister_future,
+            )
+
+        vc.play(item.player, after=_after_callback)
+        self._active_item = item
+        self._active_vc = vc
+        self._active_guild = item.guild
+        self._active_channel = item.voice_channel
+        _log_voice_telemetry(vc, "playback_started")
+
+    async def _play_next_locked(
+        self,
+        loop: asyncio.AbstractEventLoop,
+        *,
+        previous_vc: Any = None,
+        previous_guild: Any = None,
+    ) -> QueuedTrack | None:
+        """Pop and start the next valid track in the global queue while holding the queue lock."""
+        while self._queue and not self._unloading:
+            next_item = self._queue.popleft()
+            self._active_item = next_item
+            self._active_guild = next_item.guild
+            self._active_channel = next_item.voice_channel
+
+            vc = None
+            try:
+                vc = await self._connect_voice_for_target(
+                    next_item.guild,
+                    next_item.voice_channel,
+                    previous_vc=previous_vc,
+                    previous_guild=previous_guild,
+                )
+                if vc is None:
+                    raise RuntimeError("Could not connect to the target voice channel.")
+                previous_vc = vc
+                previous_guild = next_item.guild
+                self._start_playback_locked(vc, next_item, loop)
+                return next_item
+            except Exception:
+                logger.exception(
+                    "Failed to play queued track %r; cleaning up and advancing",
+                    next_item.title,
+                )
+                self._cleanup_track(next_item)
+                if vc is not None:
+                    previous_vc = vc
+                    previous_guild = next_item.guild
+                self._clear_active_state()
+
+        return None
+
+    async def _advance_after_playback(self, generation: int, error: Any = None) -> None:
+        """Pop and play the next globally queued track after the active track finishes."""
+        del error
+        loop = asyncio.get_running_loop()
+        lock = self._get_queue_lock()
+        async with lock:
+            if self._unloading or generation != self._playback_generation:
+                return
+
+            previous_item, previous_vc, previous_guild, _previous_channel = (
+                self._clear_active_state()
+            )
+            if previous_item is not None:
+                self._cleanup_track(previous_item)
+
+            await self._play_next_locked(
+                loop,
+                previous_vc=previous_vc,
+                previous_guild=previous_guild,
+            )
+
+    async def _disconnect_voice_client(self, vc: Any) -> None:
+        if vc is None:
+            return
+        if self._is_vc_busy(vc):
+            stop = getattr(vc, "stop", None)
+            if callable(stop):
+                try:
+                    stop()
+                except Exception:
+                    logger.debug("Could not stop previous guild voice client", exc_info=True)
+        is_connected = getattr(vc, "is_connected", None)
+        if callable(is_connected) and not is_connected():
+            return
+        disconnect = getattr(vc, "disconnect", None)
+        if not callable(disconnect):
+            return
+        try:
+            await asyncio.wait_for(disconnect(force=True), timeout=5.0)
+        except TypeError:
+            try:
+                await asyncio.wait_for(disconnect(), timeout=5.0)
+            except Exception:
+                logger.warning("Could not disconnect previous guild voice client", exc_info=True)
+        except Exception:
+            logger.warning("Could not disconnect previous guild voice client", exc_info=True)
+
+    async def _connect_voice_for_target(
+        self,
+        guild: Any,
+        voice_channel: Any,
+        *,
+        previous_vc: Any = None,
+        previous_guild: Any = None,
+    ):
+        vc = getattr(guild, "voice_client", None)
+
+        if previous_vc is not None and previous_vc is not vc:
+            prev_guild = previous_guild if previous_guild is not None else getattr(previous_vc, "guild", None)
+            if prev_guild is None or not _same_guild(prev_guild, guild):
+                await self._disconnect_voice_client(previous_vc)
 
         if vc is None:
             vc = await voice_channel.connect(reconnect=True, timeout=20.0)
@@ -596,39 +958,145 @@ class normal_user(commands.Cog):
         if callable(is_connected) and not is_connected():
             vc = await voice_channel.connect(reconnect=True, timeout=20.0)
 
+        return vc
 
-        is_playing = getattr(vc, "is_playing", None)
-        is_paused = getattr(vc, "is_paused", None)
-        if (callable(is_playing) and is_playing()) or (callable(is_paused) and is_paused()):
-            source = getattr(vc, "source", None)
-            if source is not None:
+    async def _connect_voice(self, interaction: discord.Interaction):
+        return await self._connect_voice_for_target(
+            interaction.guild,
+            interaction.user.voice.channel,
+        )
+
+    @app_commands.command(
+        name="skip",
+        description="Skip the current song and play the next one in queue",
+    )
+    async def skip(self, interaction: discord.Interaction):
+        voice_state = getattr(interaction.user, "voice", None)
+        if (
+            interaction.guild is None
+            or voice_state is None
+            or voice_state.channel is None
+        ):
+            await interaction.response.send_message(
+                "You must be in a voice channel to use this command.",
+                ephemeral=True,
+            )
+            return
+
+        lock = self._get_queue_lock()
+        async with lock:
+            caller_guild_vc = getattr(interaction.guild, "voice_client", None)
+            active_vc = self._active_vc if self._active_vc is not None else caller_guild_vc
+            is_busy = self._active_item is not None or self._is_vc_busy(active_vc)
+            if not is_busy:
+                await interaction.response.send_message(
+                    "Nothing is currently playing.",
+                    ephemeral=True,
+                )
+                return
+
+            await interaction.response.defer(thinking=True)
+
+            # Invalidate the skipped track's generation so its delayed after callback
+            # only cleans up its own resources and never advances the queue a second time.
+            self._playback_generation += 1
+            previous_item, previous_vc, previous_guild, _previous_channel = (
+                self._clear_active_state()
+            )
+            vc = previous_vc if previous_vc is not None else caller_guild_vc
+            if previous_guild is None and vc is not None:
+                previous_guild = getattr(vc, "guild", interaction.guild)
+
+            skipped_title = (
+                previous_item.title
+                if previous_item is not None
+                else getattr(getattr(vc, "source", None), "title", None) or "current track"
+            )
+
+            if vc is not None:
+                stop_fn = getattr(vc, "stop", None)
+                if callable(stop_fn):
+                    try:
+                        stop_fn()
+                    except Exception:
+                        logger.debug("Could not stop voice client on skip", exc_info=True)
+
+            if previous_item is not None:
+                self._cleanup_track(previous_item)
+            elif vc is not None:
+                source = getattr(vc, "source", None)
                 cleanup = getattr(source, "cleanup", None)
                 if callable(cleanup):
                     try:
                         cleanup()
                     except Exception:
-                        logger.debug("Could not clean up replaced voice source", exc_info=True)
-            stop = getattr(vc, "stop", None)
-            if callable(stop):
-                stop()
+                        logger.debug("Could not clean up source on skip", exc_info=True)
 
-        return vc
+            loop = asyncio.get_running_loop()
+            next_item = await self._play_next_locked(
+                loop,
+                previous_vc=vc,
+                previous_guild=previous_guild,
+            )
 
+            if next_item is not None:
+                reply = f"Skipped: {skipped_title}. Now playing: {next_item.title}"
+            else:
+                reply = f"Skipped: {skipped_title}. Queue is now empty."
+
+        await interaction.edit_original_response(content=reply)
 
     @app_commands.command(name="stop", description="Stop the playback")
     async def stop(self, interaction: discord.Interaction):
-        vc = getattr(interaction.guild, "voice_client", None)
-        if vc is None:
-            await interaction.response.send_message("Not connected to a voice channel.", ephemeral=True)
-            return
+        lock = self._get_queue_lock()
+        async with lock:
+            guild_vc = (
+                getattr(interaction.guild, "voice_client", None)
+                if interaction.guild is not None
+                else None
+            )
+            vc = self._active_vc if self._active_vc is not None else guild_vc
+            if vc is None and self._active_item is None and not self._queue:
+                reply = "Not connected to a voice channel."
+                ephemeral = True
+            else:
+                self._playback_generation += 1
+                active_item, _active_vc, _active_guild, _active_channel = (
+                    self._clear_active_state()
+                )
+                queued_items = list(self._queue)
+                self._queue.clear()
+                cleared_count = len(queued_items)
 
-        source = getattr(vc, "source", None)
-        cleanup = getattr(source, "cleanup", None)
-        if callable(cleanup):
-            try:
-                cleanup()
-            except Exception:
-                logger.debug("Could not clean up source on voice stop", exc_info=True)
+                if vc is not None:
+                    stop_fn = getattr(vc, "stop", None)
+                    if callable(stop_fn):
+                        try:
+                            stop_fn()
+                        except Exception:
+                            logger.debug("Could not stop voice client", exc_info=True)
+
+                if active_item is not None:
+                    self._cleanup_track(active_item)
+                elif vc is not None:
+                    source = getattr(vc, "source", None)
+                    cleanup = getattr(source, "cleanup", None)
+                    if callable(cleanup):
+                        try:
+                            cleanup()
+                        except Exception:
+                            logger.debug("Could not clean up source on voice stop", exc_info=True)
+
+                for item in queued_items:
+                    self._cleanup_track(item)
+
+                if cleared_count:
+                    reply = f"Stopped playback and cleared {cleared_count} queued track(s)."
+                else:
+                    reply = "Stopped playback."
+                ephemeral = False
+
+        await interaction.response.send_message(reply, ephemeral=ephemeral)
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):
